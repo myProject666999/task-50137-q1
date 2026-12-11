@@ -1,0 +1,31 @@
+[package]
+name = "avro-stream"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Fragmentation-safe streaming Apache Avro 1.11 object-container reader: bounded memory, exact block/offset errors, null + raw deflate"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "avro_stream"
+path = "src/lib.rs"
+
+[[bin]]
+name = "avro-stream"
+path = "src/bin/avro-stream.rs"
+
+[dependencies]
+miniz_oxide = "0.9.1"
+
+[dev-dependencies]
+# No external test deps: the corpus builder and chunk pumps live in tests/support.
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+debug = false
+
+[profile.test]
+opt-level = 1

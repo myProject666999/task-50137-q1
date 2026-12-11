@@ -1,6 +1,23 @@
+# Secrets / local env (base snapshot)
 .env
 .env.*
 *.pem
 *.key
 secrets/
 *.token
+
+# Rust build output
+/target
+**/*.rs.bk
+
+# Cargo.lock is tracked on purpose: this is a binary crate with a
+# registry dependency (miniz_oxide), so reproducible builds matter.
+
+# Python tooling / reference oracle
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
